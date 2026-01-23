@@ -279,7 +279,9 @@ echo "${GREEN}|___/  \___/\_| \_/\____/ "
 
 echo
 echo
-printf "${RED}"
-read -s -k $'?Press ANY KEY to REBOOT\n'
-sudo reboot
+echo -n "${RED}Restart now? (many changes require a restart) ${NC}[Y/n]"
+read REPLY
+if [[ -z $REPLY || $REPLY =~ ^[Yy]$ ]]; then
+  sudo reboot
+fi
 exit
