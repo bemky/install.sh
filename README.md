@@ -2,6 +2,14 @@
 
 Welcome to the ultimate macOS setup script! Are you tired of the tedious process of setting up your Mac from scratch after a fresh install or format? This script is designed to automate the installation of essential apps and configurations, saving you time and effort.
 
+## Use
+
+### Backup
+    ./backup.sh
+
+### Install
+    ./install.sh
+
 ## Features
 
 - **Automated Installation:** Say goodbye to manually installing your favorite software and tools. This script automates the process, making your setup hassle-free.

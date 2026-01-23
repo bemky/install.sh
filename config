@@ -5,7 +5,6 @@
 # Homebrew Casks: Applications installed via Homebrew Cask.
 # These are GUI applications available through Homebrew.
 CASKS=(
-  dropbox
   google-chrome
   firefox
   spotify
@@ -19,10 +18,8 @@ CASKS=(
   kaleidoscope@3
   1password
   dash@6
-  microsoft-teams
-  microsoft-outlook
-  slack
   pika
+  readdle-spark
 )
 
 # Homebrew Formulae: Command line tools installed via Homebrew.
@@ -40,6 +37,7 @@ FORMULAE=(
   memcached
   yajl
   ncdu
+  ngrok
 )
 
 # NPM Packages: Global Node packages to be installed via NPM.
@@ -67,6 +65,7 @@ APPSTORE=(
   409203825  # Numbers
   408981434  # iMovie
   409183694  # Keynote
+  541164041  # Microsoft Office
 )
 
 # SYSTEM SETTINGS: Commands to configure macOS system preferences and behaviors.
@@ -136,6 +135,9 @@ DOCK_REPLACE=(
 
 DOCK_ADD=(
   # "/Applications/Microsoft Teams (work or school).app"
+  "/Applications/Discord.app"
+  "/Applications/Spark\ Desktop.app"
+  "/Applications/TextMate.app"
 )
 DOCK_REMOVE=(
   "FaceTime"
