@@ -6,6 +6,7 @@
 # These are GUI applications available through Homebrew.
 CASKS=(
   google-chrome
+  google-drive
   firefox
   spotify
   vlc
@@ -137,7 +138,7 @@ DOCK_REPLACE=(
 DOCK_ADD=(
   # "/Applications/Microsoft Teams (work or school).app"
   "/Applications/Discord.app"
-  "/Applications/Spark\ Desktop.app"
+  "/Applications/Spark Desktop.app"
   "/Applications/TextMate.app"
 )
 DOCK_REMOVE=(
