@@ -217,11 +217,8 @@ echo
 echo -n "${RED}Setup SSH key for GitHub? ${NC}[Y/n]"
 read REPLY
 if [[ -z $REPLY || $REPLY =~ ^[Yy]$ ]]; then
-  echo "${RED}Please enter your GitHub username:${NC}"
-  read github_user
-
   echo "${GREEN}Generating SSH key..."
-  ssh-keygen -t rsa -C "$github_user@$HOST"
+  ssh-keygen -t rsa -C "$name@$HOST"
 
   echo "${GREEN}Starting SSH agent..."
   eval "$(ssh-agent -s)"
