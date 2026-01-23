@@ -38,6 +38,7 @@ FORMULAE=(
   yajl
   ncdu
   ngrok
+  claude
 )
 
 # NPM Packages: Global Node packages to be installed via NPM.

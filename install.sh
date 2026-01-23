@@ -154,7 +154,7 @@ echo "${GREEN}Cleaning up..."
 brew update && brew upgrade && brew cleanup && brew doctor
 mkdir -p ~/Library/LaunchAgents
 brew tap homebrew/autoupdate
-brew autoupdate start $HOMEBREW_UPDATE_FREQUENCY --upgrade --cleanup --immediate --sudo
+brew autoupdate start $HOMEBREW_UPDATE_FREQUENCY --upgrade --cleanup --immediate
 
 # Settings
 echo
