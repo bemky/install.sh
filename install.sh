@@ -198,6 +198,50 @@ git config --global color.ui true
 echo
 echo "${GREEN}GITTY UP!"
 
+# Rename Device
+echo
+current_host=$(scutil --get ComputerName)
+echo "${RED}Rename this device? Current name: ${NC}$current_host"
+echo -n "${RED}Enter new name (or press enter to keep): ${NC}"
+read new_host
+if [[ ! -z $new_host ]]; then
+  sudo scutil --set ComputerName "$new_host"
+  sudo scutil --set LocalHostName "$new_host"
+  sudo scutil --set HostName "$new_host"
+  echo "${GREEN}Device renamed to $new_host"
+  HOST=$new_host
+fi
+
+# SSH Key Setup
+echo
+echo -n "${RED}Setup SSH key for GitHub? ${NC}[Y/n]"
+read REPLY
+if [[ -z $REPLY || $REPLY =~ ^[Yy]$ ]]; then
+  echo "${RED}Please enter your GitHub username:${NC}"
+  read github_user
+
+  echo "${GREEN}Generating SSH key..."
+  ssh-keygen -t rsa -C "$github_user@$HOST"
+
+  echo "${GREEN}Starting SSH agent..."
+  eval "$(ssh-agent -s)"
+  ssh-add ~/.ssh/id_rsa
+
+  echo "${GREEN}Copying public key to clipboard..."
+  pbcopy < ~/.ssh/id_rsa.pub
+
+  echo
+  echo "${GREEN}Public key copied to clipboard!"
+  echo "${RED}Opening GitHub SSH settings - paste your key there${NC}"
+  open "https://github.com/settings/ssh/new"
+
+  echo
+  read -s -k $'?Press ANY KEY when done adding key to GitHub\n'
+
+  echo "${GREEN}Testing GitHub connection..."
+  ssh -T git@github.com
+fi
+
 # Sync Files
 echo
 echo "${GREEN}SYNCING"
