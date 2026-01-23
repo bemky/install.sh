@@ -248,9 +248,9 @@ if [[ ! -z $SYNC_FILES ]]; then
   read REPLY
   if [[ $REPLY =~ ^[Cc]$ ]]; then
     for file in "${SYNC_FILES[@]}"; do
-      dest=$(echo "$file" | sed 's/~/$SYNC_DIR')
-      mkdir -p $dest
-      ln -s $dest $file
+      dest=$(echo "$file" | sed "s|~|$SYNC_DIR|")
+      mkdir -p "$(dirname "$dest")"
+      ln -s "$dest" "$file"
     done
   fi
 fi
