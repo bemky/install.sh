@@ -248,10 +248,35 @@ if [[ ! -z $SYNC_FILES ]]; then
   echo -n "${RED}Proceed to syncing $SYNC_DIR? ${NC}[c]"
   read REPLY
   if [[ $REPLY =~ ^[Cc]$ ]]; then
+    skip_all_nonlocal=false
     for file in "${SYNC_FILES[@]}"; do
       expanded_file="${file/#\~/$HOME}"
       dest="${expanded_file/#$HOME/$SYNC_DIR}"
+      if ! is_icloud_local "$dest"; then
+        if $skip_all_nonlocal; then
+          echo "${RED}Skipping $file (not local)${NC}"
+          continue
+        fi
+        echo
+        echo "${RED}Warning: $dest is not fully downloaded from iCloud${NC}"
+        echo -n "${RED}[c] retry, [s] skip all non-local, any other key to skip: ${NC}"
+        read REPLY
+        if [[ $REPLY =~ ^[Cc]$ ]]; then
+          if ! is_icloud_local "$dest"; then
+            echo "${RED}Still not local. Skipping $file${NC}"
+            continue
+          fi
+        elif [[ $REPLY =~ ^[Ss]$ ]]; then
+          skip_all_nonlocal=true
+          echo "${RED}Skipping $file${NC}"
+          continue
+        else
+          echo "${RED}Skipping $file${NC}"
+          continue
+        fi
+      fi
       mkdir -p "$(dirname "$dest")"
+      mkdir -p "$(dirname "$expanded_file")"
       rm -rf "$expanded_file"
       ln -s "$dest" "$expanded_file"
     done
@@ -263,11 +288,35 @@ echo
 echo "${GREEN}MIGRATING"
 echo
 if [[ ! -z $MIGRATION_DIRS ]]; then
-  echo -n "${RED}Proceed to migrating $dir? ${NC}[c]"
+  echo -n "${RED}Proceed to migrating? ${NC}[c]"
   read REPLY
   if [[ $REPLY =~ ^[Cc]$ ]]; then
+    skip_all_nonlocal=false
     for dest dir in ${(kv)MIGRATION_DIRS}; do
-      copy_children $dir $dest
+      if ! is_icloud_local "$dir"; then
+        if $skip_all_nonlocal; then
+          echo "${RED}Skipping $dir (not local)${NC}"
+          continue
+        fi
+        echo
+        echo "${RED}Warning: $dir is not fully downloaded from iCloud${NC}"
+        echo -n "${RED}[c] retry, [s] skip all non-local, any other key to skip: ${NC}"
+        read REPLY
+        if [[ $REPLY =~ ^[Cc]$ ]]; then
+          if ! is_icloud_local "$dir"; then
+            echo "${RED}Still not local. Skipping $dir${NC}"
+            continue
+          fi
+        elif [[ $REPLY =~ ^[Ss]$ ]]; then
+          skip_all_nonlocal=true
+          echo "${RED}Skipping $dir${NC}"
+          continue
+        else
+          echo "${RED}Skipping $dir${NC}"
+          continue
+        fi
+      fi
+      copy_children "$dir" "$dest"
     done
   fi
 fi

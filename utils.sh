@@ -1,13 +1,28 @@
 contains_any_substring() {
   local main_string="$1"
   shift
-  
+
   for substr in "$@"; do
     if [[ "$main_string" == *"$substr"* ]]; then
       return 0
     fi
   done
   return 1
+}
+
+# Check if an iCloud path is fully downloaded locally
+# Returns 0 if local, 1 if not
+is_icloud_local() {
+  local path="$1"
+  if [[ ! -e "$path" ]]; then
+    return 1
+  fi
+  # Check if file/folder has placeholder attribute (not downloaded)
+  if brctl download -e "$path" 2>/dev/null; then
+    return 0
+  else
+    return 1
+  fi
 }
 
 
