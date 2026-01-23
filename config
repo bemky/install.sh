@@ -143,13 +143,13 @@ DOCK_REMOVE=(
   "FaceTime"
 )
 
-SYNC_DIR="~/Library/Mobile\ Documents/com~apple~CloudDocs/Syncing"
+SYNC_DIR=~/Library/Mobile\ Documents/com~apple~CloudDocs/Syncing
 SYNC_FILES=(
   "~/.zprofile"
   "~/.zshrc"
   "~/.tm_properties"
   "~/.gitconfig"
-  "~/Library/Application\ Support/TextMate/Bundles/"
+  "~/Library/Application Support/TextMate/Bundles/"
 )
 
 typeset -A MIGRATION_DIRS=(
@@ -157,6 +157,7 @@ typeset -A MIGRATION_DIRS=(
 )
 # Files to ignore in migration
 MIGRATION_IGNORES=(
+"/.git"
 "/public/system"
 "/tmp"
 "/node_modules"

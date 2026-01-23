@@ -1,3 +1,4 @@
+#!/bin/zsh
 source ./config
 source ./utils.sh
 
@@ -8,25 +9,47 @@ NC='\033[0m' # No Color
 
 echo "BACKUP.sh"
 
+# Expand SYNC_DIR (replace ~ with $HOME)
+SYNC_DIR="${SYNC_DIR/#\~/$HOME}"
+
 # Sync Files
 echo
-echo "${GREEN}SYNCING"
+echo "${GREEN}SYNCING${NC}"
 echo
-if [[ ! -z $SYNC_FILES ]]; then
+if [[ -n $SYNC_FILES ]]; then
   for file in "${SYNC_FILES[@]}"; do
-    dest=$(echo "$file" | sed 's/~/$SYNC_DIR')
-    mkdir -p $dest
-    cp $file $dest
-    rm $file
-    ln -s $dest $file
+    # Expand tilde in file path
+    expanded_file="${file/#\~/$HOME}"
+    # Replace ~ prefix with SYNC_DIR for destination
+    dest="${SYNC_DIR}${file#\~}"
+    dest_dir="$(dirname "$dest")"
+
+    if [[ -e "$expanded_file" ]]; then
+      printf "\r\033[KSyncing: %s" "$(basename "$expanded_file")"
+      mkdir -p "$dest_dir"
+      ditto "$expanded_file" "$dest"
+      rm -rf "$expanded_file"
+      ln -s "$dest" "$expanded_file"
+    else
+      printf "\r\033[KSkipping (not found): %s" "$(basename "$expanded_file")"
+    fi
   done
+  printf "\r\033[K"
 fi
 
 echo
-echo "${GREEN}MIGRATING"
+echo "${GREEN}MIGRATING${NC}"
 echo
-if [[ ! -z $MIGRATION_DIRS ]]; then
-  for dir dest in ${(kv)MIGRATION_DIRS}; do
-    copy_children $dir $dest
+if [[ -n ${(k)MIGRATION_DIRS} ]]; then
+  for dir in "${(@k)MIGRATION_DIRS}"; do
+    dest="${MIGRATION_DIRS[$dir]}"
+    # Expand tildes
+    expanded_dir="${dir/#\~/$HOME}"
+    expanded_dest="${dest/#\~/$HOME}"
+    echo "Migrating: $expanded_dir"
+    copy_children "$expanded_dir" "$expanded_dest"
   done
+  printf "\r\033[K"
 fi
+
+echo "Done!"

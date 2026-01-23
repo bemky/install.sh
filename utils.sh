@@ -22,13 +22,14 @@ copy_children () {
   local files="$dir/*(.D)"
   local folders="$dir/*(/D)"
   mkdir -p "$dest"
-  echo "Migrating: $dir"
-  
+
   for file in ${~files}; do
-    mkdir -p $dest
-    cp $file $dest
+    mkdir -p "$dest"
+    # Show current file (overwrite line)
+    printf "\r\033[K%s" "$(basename "$file")"
+    ditto "$file" "$dest/$(basename "$file")"
   done
-  
+
   for folder_path in ${~folders}; do
     if contains_any_substring $folder_path $MIGRATION_IGNORES; then
       continue
