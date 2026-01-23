@@ -9,6 +9,7 @@
 # ==============================================================================
 
 source ./config
+source ./utils.sh
 
 # COLOR
 RED='\033[0;31m'
@@ -248,9 +249,11 @@ if [[ ! -z $SYNC_FILES ]]; then
   read REPLY
   if [[ $REPLY =~ ^[Cc]$ ]]; then
     for file in "${SYNC_FILES[@]}"; do
-      dest=$(echo "$file" | sed "s|~|$SYNC_DIR|")
+      expanded_file="${file/#\~/$HOME}"
+      dest="${expanded_file/#$HOME/$SYNC_DIR}"
       mkdir -p "$(dirname "$dest")"
-      ln -s "$dest" "$file"
+      rm -rf "$expanded_file"
+      ln -s "$dest" "$expanded_file"
     done
   fi
 fi
