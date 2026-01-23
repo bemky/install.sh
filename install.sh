@@ -175,8 +175,8 @@ if [[ $REPLY =~ ^[Yy]$ ]]; then
   brew install dockutil
   # Remove all apps from dock
   dockutil --remove all &>/dev/null
-  # Add apps from DOCK_ADD
-  for app in "${DOCK_ADD[@]}"; do
+  # Add apps from DOCK
+  for app in "${DOCK[@]}"; do
     dockutil --add "$app" &>/dev/null
   done
 fi

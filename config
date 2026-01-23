@@ -129,20 +129,13 @@ SETTINGS=(
   "bundle config set --global auto_install true"
 )
 
-# DOCK SETTINGS: Configuration for adding, removing, and replacing Dock items.
-DOCK_REPLACE=(
-  # Format: "replacement_app_path|app_name_to_replace"
-  "/Applications/Firefox.app|Safari"
-)
 
-DOCK_ADD=(
+DOCK=(
   # "/Applications/Microsoft Teams (work or school).app"
   "/Applications/Discord.app"
+  "/Applications/Firefox.app"
   "/Applications/Spark Desktop.app"
   "/Applications/TextMate.app"
-)
-DOCK_REMOVE=(
-  "FaceTime"
 )
 
 SYNC_DIR=~/Library/Mobile\ Documents/com~apple~CloudDocs/Syncing
