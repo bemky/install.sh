@@ -144,7 +144,7 @@ SYNC_FILES=(
   "~/.zshrc"
   "~/.tm_properties"
   "~/.gitconfig"
-  "~/Library/Application Support/TextMate/Bundles/"
+  "~/Library/Application Support/TextMate/Bundles"
 )
 
 typeset -A MIGRATION_DIRS=(
