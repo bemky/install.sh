@@ -1,0 +1,41 @@
+brew "ruby"
+brew "python"
+brew "node"
+# Confirm your source major and PostGIS support before restoring any cluster.
+brew "postgresql@18"
+brew "postgis"
+brew "vips"
+brew "mupdf-tools"
+brew "poppler"
+brew "ghostscript"
+brew "redis"
+brew "memcached"
+brew "yajl"
+brew "ncdu"
+brew "dockutil"
+brew "mas"
+
+cask "google-chrome"
+cask "google-drive"
+cask "firefox"
+cask "spotify"
+cask "vlc"
+cask "fork"
+cask "rectangle"
+cask "textmate"
+cask "discord"
+cask "tuple"
+cask "kap"
+cask "kaleidoscope@3"
+cask "1password"
+cask "dash@6"
+cask "pika"
+cask "readdle-spark"
+cask "ngrok"
+cask "claude-code"
+cask "microsoft-office"
+
+mas "Pages", id: 361309726
+mas "Numbers", id: 361304891
+mas "iMovie", id: 408981434
+mas "Keynote", id: 361285480

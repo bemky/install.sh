@@ -1,163 +1,29 @@
-#################
-# CONFIGURATION #
-#################
-
-# Homebrew Casks: Applications installed via Homebrew Cask.
-# These are GUI applications available through Homebrew.
-CASKS=(
-  google-chrome
-  google-drive
-  firefox
-  spotify
-  vlc
-  fork
-  rectangle
-  textmate
-  discord
-  tuple
-  kap
-  kaleidoscope@3
-  1password
-  dash@6
-  pika
-  readdle-spark
+# Paths relative to HOME. Keep private additions in an untracked PROVISION_CONFIG file.
+MANAGED_PATHS=(
+  .zprofile
+  .zshrc
+  .tm_properties
+  .gitconfig
+  "Library/Application Support/TextMate/Bundles"
 )
-
-# Homebrew Formulae: Command line tools installed via Homebrew.
-FORMULAE=(
-  ruby
-  python
-  node
-  postgresql
-  libvips
-  mupdf-tools
-  postgis
-  poppler
-  ghostscript
-  redis
-  memcached
-  yajl
-  ncdu
-  ngrok
-  claude
+PRIVATE_PATHS=(
+  .ssh
+  .gitconfig.local
+  .config/git
+  .gnupg
+  .pgpass
+  Library/LaunchAgents
 )
+CODE_PATH=code
+POSTGRES_FORMULA=postgresql@18
 
-# NPM Packages: Global Node packages to be installed via NPM.
-NPMPACKAGES=(
-)
-
-# VSCode Extensions: Specifies the IDs of Visual Studio Code extensions to install.
-# Each ID corresponds to an extension on the Visual Studio Code Marketplace.
-# VSCODE=(
-#   "esbenp.prettier-vscode"
-#   "GitHub.copilot"
-#   "dsznajder.es7-react-js-snippets"
-#   "ritwickdey.liveserver"
-#   "github.vscode-pull-request-github"
-#   "sourcegraph.cody-ai"
-#   "eamodio.gitlens"
-#   "meshintelligenttechnologiesinc.pieces-vscode"
-#   "foxundermoon.shell-format"
-# )
-
-# App Store Apps: List of App Store app IDs to install via `mas` (Mac App Store CLI).
-# Each number corresponds to an application's ID in the App Store.
-APPSTORE=(
-  409201541  # Pages
-  409203825  # Numbers
-  408981434  # iMovie
-  409183694  # Keynote
-  541164041  # Microsoft Office
-)
-
-# SYSTEM SETTINGS: Commands to configure macOS system preferences and behaviors.
-SETTINGS=(
-  # Sets the mouse speed to 2.5
-  "defaults write -g com.apple.mouse.scaling 2.5"
-  # Sets the trackpad speed to 2
-  "defaults write -g com.apple.trackpad.scaling 2"
-  # Sets the Bluetooth mouse to two-button mode
-  "defaults write com.apple.driver.AppleBluetoothMultitouch.mouse MouseButtonMode TwoButton"
-  # Sets the multi-touch mouse to two-button mode
-  "defaults write com.apple.AppleMultitouchMouse.plist MouseButtonMode TwoButton"
-  # Shows all file extensions in Finder
-  "defaults write -g AppleShowAllExtensions -bool true"
-  # Disable the warning when changing a file extension
-  "defaults write com.apple.finder FXEnableExtensionChangeWarning -bool false"
-  # Shows hidden files in Finder
-  "defaults write com.apple.finder AppleShowAllFiles true"
-  # Shows the path bar in Finder
-  "defaults write com.apple.finder ShowPathbar -bool true"
-  # Shows the status bar in Finder
-  "defaults write com.apple.finder ShowStatusBar -bool true"
-  # Makes new Finder windows open in the home directory
-  "defaults write com.apple.finder NewWindowTarget PfHm"
-  # Sets the preferred view style in Finder to list view
-  "defaults write com.apple.Finder FXPreferredViewStyle Nlsv"
-  # Makes Finder sort folders before files
-  "defaults write com.apple.finder _FXSortFoldersFirst -bool true"
-  # Stops Photos from opening automatically when devices are plugged in
-  "defaults -currentHost write com.apple.ImageCapture disableHotPlug -bool true" # does this work?
-  # Dont create .DS_Store Files On Network Or USB Volumes
-  "defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true"
-  "defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true"
-  # Makes the Library folder visible in Finder
-  "chflags nohidden ~/Library"
-  # Increase Keyboard Key Repeat Rate
-  "defaults write -g InitialKeyRepeat -int 10"
-  "defaults write -g KeyRepeat -int 0"
-  # Disable press-and-hold for keys in favor of key repeat
-  "defaults write NSGlobalDomain ApplePressAndHoldEnabled -bool false"
-  # Disable shadow in screenshots
-  "defaults write com.apple.screencapture disable-shadow -bool true"
-  # Disable floating screenshot preview
-  "defaults write com.apple.screencapture show-thumbnail -bool false"
-  # Empty Trash securely by default
-  "defaults write com.apple.finder EmptyTrashSecurely -bool true"
-  # Wipe all (default) app icons from the Dock
-  "defaults write com.apple.dock persistent-apps -array"
-  # Setting the icon size of Dock items to 64 pixels for optimal size/screen-realestate
-  "defaults write com.apple.dock tilesize -int 64"
-  # Setting Dock to auto-hide and removing the auto-hiding delay
-  "defaults write com.apple.dock autohide -bool true"
-  "defaults write com.apple.dock autohide-delay -float 0"
-  "defaults write com.apple.dock autohide-time-modifier -float 0"
-  # Enabling UTF-8 ONLY in Terminal.app and setting the Pro theme by default"
-  "defaults write com.apple.terminal StringEncodings -array 4"
-  "defaults write com.apple.Terminal \"Default Window Settings\" -string \"Pro\""
-  "defaults write com.apple.Terminal \"Startup Window Settings\" -string \"Pro\""
-  "bundle config set --global auto_install true"
-)
-
-
-DOCK=(
-  # "/Applications/Microsoft Teams (work or school).app"
+DOCK_APPS=(
   "/Applications/Discord.app"
   "/Applications/Firefox.app"
   "/Applications/Spark Desktop.app"
   "/Applications/TextMate.app"
 )
 
-SYNC_DIR=~/Library/Mobile\ Documents/com~apple~CloudDocs/Syncing
-SYNC_FILES=(
-  "~/.zprofile"
-  "~/.zshrc"
-  "~/.tm_properties"
-  "~/.gitconfig"
-  "~/Library/Application Support/TextMate/Bundles"
-)
-
-typeset -A MIGRATION_DIRS=(
-  [~/code]=~/Library/Mobile\ Documents/com~apple~CloudDocs/Migrations/code
-)
-# Files to ignore in migration
-MIGRATION_IGNORES=(
-"/.git"
-"/public/system"
-"/tmp"
-"/node_modules"
-"/log"
-)
-
-# HOMEBREW AUTOUPDATE: Configures the frequency of Homebrew package updates in milliseconds.
-#HOMEBREW_UPDATE_FREQUENCY=86400 # 24 hours in milliseconds
+# Names looked up by verify.sh. Set aliases to the Host entries you use in ~/.ssh/config.
+SSH_ALIASES=()
+REQUIRED_EXTENSIONS=(postgis)
